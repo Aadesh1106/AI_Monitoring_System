@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Refinery OS — AI-Driven Predictive Monitoring</title>
+  <meta name="description" content="AI-Driven Predictive Monitoring Dashboard for Smart Refinery Operations. Powered by HPCL MPSPL — delivering real-time anomaly detection and equipment health intelligence." />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --yellow:   #FFE600;
+      --pink:     #FF2D6B;
+      --cyan:     #00B4E6;
+      --purple:   #6C1FD6;
+      --black:    #111111;
+      --white:    #FFFFFF;
+      --grey-bg:  #F0F0F0;
+      --grey-text:#555555;
+    }
+
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; background: var(--white); color: var(--black); overflow-x: hidden; }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed; top: 0; left: 0; width: 100%; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 18px 48px;
+      background: var(--yellow);
+      border-bottom: 2px solid rgba(0,0,0,0.08);
+    }
+    .nav-logo {
+      background: var(--black); color: var(--yellow);
+      font-weight: 800; font-size: 15px; letter-spacing: 0.05em;
+      padding: 6px 14px; border-radius: 4px; text-transform: uppercase;
+    }
+    .nav-links { display: flex; gap: 36px; list-style: none; }
+    .nav-links a {
+      font-size: 13px; font-weight: 600; color: var(--black);
+      text-decoration: none; text-transform: lowercase;
+      letter-spacing: 0.03em; transition: opacity 0.2s;
+    }
+    .nav-links a:hover { opacity: 0.5; }
+
+    /* ─── HERO ─── */
+    #hero {
+      min-height: 100vh;
+      background: var(--yellow);
+      display: flex; align-items: center;
+      padding: 120px 48px 80px;
+      position: relative; overflow: hidden;
+    }
+    .hero-content { flex: 0 0 52%; max-width: 52%; position: relative; z-index: 2; }
+    .hero-content h1 {
+      font-size: clamp(44px, 6vw, 78px);
+      font-weight: 900; line-height: 1.05; letter-spacing: -0.03em;
+      color: var(--black);
+    }
+    .hero-content h1 .accent { color: var(--pink); }
+    .hero-content p {
+      margin-top: 20px;
+      font-size: 15px; color: #333; line-height: 1.7; max-width: 380px;
+    }
+    .hero-btn {
+      display: inline-flex; align-items: center; gap: 10px;
+      margin-top: 36px;
+      padding: 14px 28px;
+      background: transparent;
+      border: 2px solid var(--black);
+      color: var(--black); font-size: 13px; font-weight: 700;
+      text-transform: lowercase; letter-spacing: 0.04em;
+      cursor: pointer; text-decoration: none;
+      transition: background 0.25s, color 0.25s;
+    }
+    .hero-btn:hover { background: var(--black); color: var(--yellow); }
+    .hero-btn svg { transition: transform 0.25s; }
+    .hero-btn:hover svg { transform: translateX(4px); }
+
+    /* ─── GEOMETRIC ART ─── */
+    .hero-art {
+      position: absolute; right: 0; top: 0; bottom: 0;
+      width: 50%; display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: repeat(3, 1fr);
+      overflow: hidden;
+    }
+    .geo-block { position: relative; }
+
+    /* top-left quadrant large circle */
+    .art-circle-big {
+      grid-column: 2 / 4; grid-row: 1 / 3;
+      background: var(--cyan);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .art-circle-big::before {
+      content: '';
+      width: 70%; padding-top: 70%;
+      border-radius: 50%;
+      background: conic-gradient(var(--yellow) 0 90deg, var(--purple) 90deg 180deg, var(--cyan) 180deg 270deg, var(--pink) 270deg 360deg);
+      animation: spin-slow 18s linear infinite;
+    }
+
+    /* white dot */
+    .art-dot {
+      grid-column: 3; grid-row: 1;
+      background: var(--cyan);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .art-dot::before {
+      content: ''; width: 38px; height: 38px; border-radius: 50%; background: var(--white);
+    }
+
+    /* coloured blocks */
+    .art-b1 { grid-column: 4; grid-row: 1; background: var(--pink); }
+    .art-b2 { grid-column: 4; grid-row: 2; background: var(--purple); }
+    .art-b3 { grid-column: 1; grid-row: 1; background: var(--purple); }
+    .art-b4 { grid-column: 1; grid-row: 2; background: var(--cyan); }
+
+    /* yellow ring */
+    .art-ring {
+      grid-column: 2; grid-row: 2;
+      background: var(--cyan);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .art-ring::before {
+      content: ''; width: 80%; padding-top: 80%; border-radius: 50%;
+      border: 18px solid var(--yellow);
+    }
+
+    /* pink arc bottom */
+    .art-arc {
+      grid-column: 3; grid-row: 3;
+      background: var(--white);
+      overflow: hidden; display: flex; align-items: flex-end;
+    }
+    .art-arc::before {
+      content: ''; width: 100%; padding-top: 100%; border-radius: 50%;
+      background: var(--pink); transform: translateY(50%);
+    }
+
+    /* black arch */
+    .art-arch {
+      grid-column: 2; grid-row: 3;
+      background: var(--white);
+      display: flex; align-items: flex-end; justify-content: center;
+    }
+    .art-arch::before {
+      content: ''; width: 80%; padding-top: 50%;
+      border-radius: 100% 100% 0 0;
+      background: var(--black);
+    }
+
+    /* dot pattern */
+    .art-dots {
+      grid-column: 4; grid-row: 3;
+      background: var(--white);
+      background-image: radial-gradient(var(--black) 2px, transparent 2px);
+      background-size: 14px 14px;
+    }
+
+    .art-plain1 { grid-column: 1; grid-row: 3; background: var(--yellow); }
+    .art-plain2 { grid-column: 4; grid-row: 3; background: var(--white); }
+
+    @keyframes spin-slow { to { transform: rotate(360deg); } }
+
+    /* pulse animation on blocks */
+    .art-b1, .art-b2, .art-b3, .art-b4 {
+      transition: filter 0.4s;
+    }
+    .art-b1:hover, .art-b2:hover, .art-b3:hover, .art-b4:hover {
+      filter: brightness(1.2);
+    }
+
+    /* ─── DIVIDER STRIP ─── */
+    .strip {
+      background: var(--black); height: 6px;
+    }
+
+    /* ─── ABOUT / PARTNER SECTION ─── */
+    #about {
+      background: var(--grey-bg);
+      padding: 100px 48px;
+      display: flex; align-items: center; gap: 80px;
+    }
+    .about-visual {
+      flex: 0 0 380px;
+      position: relative; height: 380px;
+    }
+    /* Building silhouette */
+    .building {
+      position: absolute; bottom: 0; left: 50%; transform: translateX(-50%);
+      width: 190px; height: 300px;
+      background: linear-gradient(180deg, #ddd 0%, #bbb 100%);
+      border-radius: 4px 4px 0 0;
+    }
+    .building::before {
+      content: '';
+      position: absolute; top: 10px; left: 10px; right: 10px; bottom: 0;
+      background: repeating-linear-gradient(
+        0deg, transparent, transparent 18px,
+        rgba(0,0,0,0.08) 18px, rgba(0,0,0,0.08) 19px
+      ),
+      repeating-linear-gradient(
+        90deg, transparent, transparent 24px,
+        rgba(0,0,0,0.08) 24px, rgba(0,0,0,0.08) 25px
+      );
+    }
+    /* overlapping circles top-left of building */
+    .circles-cluster {
+      position: absolute; top: 20px; left: 10px;
+      width: 140px; height: 140px;
+    }
+    .c1, .c2, .c3 {
+      position: absolute; border-radius: 50%;
+      mix-blend-mode: multiply;
+    }
+    .c1 { width: 90px; height: 90px; background: var(--pink); top: 20px; left: 0; }
+    .c2 { width: 90px; height: 90px; background: var(--cyan); top: 20px; left: 30px; }
+    .c3 { width: 90px; height: 90px; background: var(--black); top: 50px; left: 15px; opacity: 0.85; }
+
+    .about-text { flex: 1; }
+    .about-text h2 {
+      font-size: clamp(28px, 3.5vw, 46px);
+      font-weight: 900; line-height: 1.1;
+      letter-spacing: -0.025em;
+    }
+    .about-text p {
+      margin-top: 24px; font-size: 15px; line-height: 1.8;
+      color: var(--grey-text); max-width: 520px;
+    }
+
+    /* ─── FEATURES SECTION ─── */
+    #features {
+      background: var(--black);
+      padding: 100px 48px;
+    }
+    #features h2 {
+      color: var(--white); font-size: clamp(28px, 3.5vw, 46px);
+      font-weight: 900; text-align: center; margin-bottom: 60px;
+    }
+    #features h2 span { color: var(--yellow); }
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 28px;
+    }
+    .feature-card {
+      background: #1a1a1a;
+      border: 1px solid #2a2a2a;
+      border-radius: 8px;
+      padding: 32px 28px;
+      transition: border-color 0.3s, transform 0.3s;
+    }
+    .feature-card:hover { border-color: var(--yellow); transform: translateY(-6px); }
+    .feature-icon {
+      width: 44px; height: 44px; border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 22px; margin-bottom: 20px;
+    }
+    .feature-card h3 { color: var(--white); font-size: 17px; font-weight: 700; margin-bottom: 10px; }
+    .feature-card p { color: #888; font-size: 14px; line-height: 1.7; }
+
+    /* ─── STATS STRIP ─── */
+    #stats {
+      background: var(--yellow);
+      padding: 60px 48px;
+      display: flex; justify-content: space-around; flex-wrap: wrap; gap: 40px;
+    }
+    .stat { text-align: center; }
+    .stat-num { font-size: clamp(36px, 5vw, 64px); font-weight: 900; color: var(--black); line-height: 1; }
+    .stat-label { font-size: 13px; font-weight: 600; color: #333; margin-top: 6px; text-transform: uppercase; letter-spacing: 0.06em; }
+
+    /* ─── TEAM / CTA ─── */
+    #cta {
+      padding: 100px 48px;
+      text-align: center;
+      background: var(--white);
+    }
+    #cta h2 { font-size: clamp(28px, 3.5vw, 48px); font-weight: 900; }
+    #cta p { margin-top: 16px; font-size: 15px; color: var(--grey-text); max-width: 480px; margin-inline: auto; }
+    .cta-btn {
+      display: inline-block;
+      margin-top: 36px;
+      padding: 16px 40px;
+      background: var(--black);
+      color: var(--yellow);
+      font-size: 14px; font-weight: 700;
+      text-decoration: none; letter-spacing: 0.05em; text-transform: uppercase;
+      border-radius: 3px;
+      transition: background 0.25s, transform 0.25s;
+    }
+    .cta-btn:hover { background: var(--pink); transform: scale(1.04); }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--black);
+      color: #888;
+      font-size: 13px;
+      text-align: center;
+      padding: 28px 48px;
+      border-top: 4px solid var(--yellow);
+    }
+    footer span { color: var(--yellow); font-weight: 700; }
+
+    /* ─── SCROLL FADE IN ─── */
+    .fade-in {
+      opacity: 0; transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .fade-in.visible { opacity: 1; transform: none; }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 900px) {
+      nav { padding: 16px 24px; }
+      .nav-links { gap: 20px; }
+      #hero { flex-direction: column; padding: 100px 24px 60px; }
+      .hero-content { max-width: 100%; flex: none; }
+      .hero-art { position: relative; width: 100%; height: 320px; margin-top: 40px; }
+      #about { flex-direction: column; padding: 60px 24px; gap: 40px; }
+      .about-visual { flex: none; width: 100%; height: 280px; }
+      #features { padding: 60px 24px; }
+      #stats { padding: 40px 24px; }
+      #cta { padding: 60px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">HPCL — MPSPL</div>
+    <ul class="nav-links">
+      <li><a href="#hero">home</a></li>
+      <li><a href="#about">about</a></li>
+      <li><a href="#features">solutions</a></li>
+      <li><a href="#stats">impact</a></li>
+      <li><a href="http://localhost:8501" target="_blank">launch</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-content fade-in">
+      <h1>we <span class="accent">predict</span><br>the future.</h1>
+      <p>AI-driven predictive monitoring for smart refinery operations — detecting anomalies, forecasting failures, and keeping your plant running at peak efficiency.</p>
+      <a href="http://localhost:8501" class="hero-btn" target="_blank">
+        launch dashboard
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+    </div>
+
+    <!-- Geometric Art Panel -->
+    <div class="hero-art">
+      <div class="art-b3"></div>
+      <div class="art-dot"></div>
+      <div class="art-b1"></div>
+      <div class="art-b1" style="background:var(--yellow)"></div>
+      <div class="art-b4"></div>
+      <div class="art-circle-big"></div>
+      <div class="art-b2"></div>
+      <div class="art-plain1"></div>
+      <div class="art-arch"></div>
+      <div class="art-arc"></div>
+      <div style="grid-column:4;grid-row:3;background:var(--white);background-image:radial-gradient(var(--black) 2.5px,transparent 2.5px);background-size:14px 14px;"></div>
+    </div>
+  </section>
+
+  <div class="strip"></div>
+
+  <!-- ABOUT / PARTNER -->
+  <section id="about">
+    <div class="about-visual fade-in">
+      <div class="circles-cluster">
+        <div class="c1"></div>
+        <div class="c2"></div>
+        <div class="c3"></div>
+      </div>
+      <div class="building"></div>
+    </div>
+    <div class="about-text fade-in">
+      <h2>built for the HPCL–MPSPL pipeline — from Trombay to Pakini</h2>
+
+      <p>This platform monitors the full HPCL–MPSPL cross-country pipeline — from the <strong>Trombay-HQ</strong> pumping station through <strong>Vashi</strong>, <strong>Khopoli</strong>, <strong>Talegaon</strong>, <strong>Loni-RT-DT</strong>, <strong>Hazarwadi</strong>, and all the way to <strong>Pakini Receiving</strong> — covering 9 major stations and 12 minor nodes in a single unified system.</p>
+
+      <p style="margin-top:16px;">Every station is simulated with physics-driven sensor data — <strong>Temperature</strong>, <strong>Pressure</strong>, <strong>Vibration</strong>, <strong>RPM</strong>, and <strong>Flow Rate</strong> — with real pipeline cascade logic: if an upstream station drops into Critical flow, downstream stations automatically register secondary Warning states due to pressure drops and dry-pump cavitation, exactly as they would in a real pipeline.</p>
+
+      <p style="margin-top:16px;">Three AI models power the intelligence layer: a <strong>Random Forest Classifier</strong> (100 estimators, 80/20 split) predicts Normal / Warning / Critical status with health scores per station; an <strong>Isolation Forest</strong> (10% contamination) flags unseen anomalies independent of labels; and an <strong>XGBoost Classifier</strong> covers tidal pump auxiliary analysis — all trained on 6,000+ timestamped records and persisted as production-ready <code>.pkl</code> artefacts.</p>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section id="features">
+    <h2>what we <span>deliver</span></h2>
+    <div class="features-grid">
+      <div class="feature-card fade-in">
+        <div class="feature-icon" style="background:rgba(255,230,0,0.12);">🔬</div>
+        <h3>Anomaly Detection</h3>
+        <p>Isolation Forest models scan 6000+ sensor readings in real time to flag abnormal equipment behaviour before it escalates.</p>
+      </div>
+      <div class="feature-card fade-in">
+        <div class="feature-icon" style="background:rgba(255,45,107,0.12);">🤖</div>
+        <h3>AI Predictive Engine</h3>
+        <p>Random Forest classifiers assign equipment health scores and failure probabilities — empowering preemptive maintenance decisions.</p>
+      </div>
+      <div class="feature-card fade-in">
+        <div class="feature-icon" style="background:rgba(0,180,230,0.12);">📊</div>
+        <h3>Live Monitoring</h3>
+        <p>Gauge charts, trend lines, and KPI cards update in real time, giving operators a single source of truth for the entire plant floor.</p>
+      </div>
+      <div class="feature-card fade-in">
+        <div class="feature-icon" style="background:rgba(108,31,214,0.12);">🏭</div>
+        <h3>Multi-Equipment Coverage</h3>
+        <p>Track Temperature, Pressure, Vibration, RPM, and Flow Rate across every piece of critical equipment simultaneously.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section id="stats">
+    <div class="stat fade-in">
+      <div class="stat-num">6 000<span style="font-size:0.5em">+</span></div>
+      <div class="stat-label">Sensor Readings Analysed</div>
+    </div>
+    <div class="stat fade-in">
+      <div class="stat-num">3</div>
+      <div class="stat-label">AI Models Deployed</div>
+    </div>
+    <div class="stat fade-in">
+      <div class="stat-num">98<span style="font-size:0.5em">%</span></div>
+      <div class="stat-label">Avg Plant Health Score</div>
+    </div>
+    <div class="stat fade-in">
+      <div class="stat-num">24/7</div>
+      <div class="stat-label">Real-Time Alerting</div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section id="cta">
+    <h2 class="fade-in">ready to accelerate your refinery?</h2>
+    <p class="fade-in">Launch the live dashboard and experience AI-powered operational intelligence first-hand.</p>
+    <a href="http://localhost:8501" class="cta-btn fade-in" target="_blank">Open Dashboard →</a>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2026 <span>HPCL — MPSPL</span>. AI-Driven Predictive Monitoring Platform. Built for smart refinery operations.</p>
+  </footer>
+
+  <script>
+    // Scroll-based fade-in
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('visible'); }
+      });
+    }, { threshold: 0.15 });
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+    // Hero content fires immediately
+    setTimeout(() => {
+      document.querySelector('.hero-content.fade-in')?.classList.add('visible');
+    }, 200);
+
+    // Animated counter for stats
+    function animateCounter(el, target, suffix='') {
+      let current = 0;
+      const step = target / 60;
+      const timer = setInterval(() => {
+        current += step;
+        if (current >= target) { current = target; clearInterval(timer); }
+        el.textContent = Math.floor(current).toLocaleString() + suffix;
+      }, 20);
+    }
+    const statsObserver = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          statsObserver.unobserve(e.target);
+          const nums = e.target.querySelectorAll('.stat-num');
+          const targets = [6000, 3, 98];
+          const suffixes = ['+', '', '%'];
+          nums.forEach((n, i) => {
+            if (i < targets.length) animateCounter(n, targets[i], suffixes[i]);
+          });
+        }
+      });
+    }, { threshold: 0.3 });
+    document.querySelector('#stats') && statsObserver.observe(document.querySelector('#stats'));
+  </script>
+
+</body>
+</html>
